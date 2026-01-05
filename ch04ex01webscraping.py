@@ -11,11 +11,11 @@ html = response.text
 # BeautifulSoup 객체 생성
 from bs4 import BeautifulSoup
 
-soup = BeautifulSoup(response.text, "html.parser")
+soup = BeautifulSoup(html, "html.parser")
 
 # 도서 블록 선택자 확정
 items = soup.select("article.product_pod")
-print(f"수집된 아이템 개수: {len(items)}")  # 결과: 20
+print(f"수집된 아이템 개수: {len(items)}")  # [결과] 수집된 아이템 개수: 20
 
 # 목록 데이터 추출 코드 (완전 고정)
 rows = []
@@ -26,10 +26,7 @@ for item in items:
     title = a_tag["title"]
 
     relative_url = a_tag["href"]
-    if "catalogue/" in relative_url:
-        detail_url = BASE_URL + relative_url
-    else:
-        detail_url = BASE_URL + "catalogue/" + relative_url
+    detail_url = BASE_URL + relative_url
 
     price = item.select_one("p.price_color").get_text(strip=True)
     availability = item.select_one("p.instock.availability").get_text(" ", strip=True)
